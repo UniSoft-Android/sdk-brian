@@ -59,90 +59,89 @@ public class IntersInApp {
         isLoading.put(placementName, true);
 
         AdRequest adRequest = new AdRequest.Builder().build();
-        InterstitialAd.load(activity, highId, adRequest,
-                new InterstitialAdLoadCallback() {
+        InterstitialAd.load(activity, highId, adRequest, new InterstitialAdLoadCallback() {
+            @Override
+            public void onAdLoaded(@NonNull InterstitialAd interstitialAd) {
+                isLoading.put(placementName, false);
+                interstitialAds.put(placementName, interstitialAd);
+                interstitialAd.setOnPaidEventListener(new OnPaidEventListener() {
                     @Override
-                    public void onAdLoaded(@NonNull InterstitialAd interstitialAd) {
-                        isLoading.put(placementName, false);
-                        interstitialAds.put(placementName, interstitialAd);
-                        interstitialAd.setOnPaidEventListener(new OnPaidEventListener() {
-                            @Override
-                            public void onPaidEvent(@NonNull AdValue adValue) {
-                                if (callback != null) {
-                                    callback.onPaidEvent(adValue);
-                                }
-                            }
-                        });
-                        interstitialAd.setFullScreenContentCallback(new FullScreenContentCallback() {
-                            @Override
-                            public void onAdDismissedFullScreenContent() {
-                                if (callback != null) {
-                                    callback.onAdDismissedFullScreenContent();
-                                }
-                                isShowing = false;
-                                isLoading.put(placementName, false);
-                                interstitialAds.put(placementName, null);
-                                if (isReload) {
-                                    loadAds(activity, highId, normalId, placementName, isReload, callback);
-                                }
-                                timeLoad = System.currentTimeMillis();
-                                DialogUtils.dismissDialogLoading();
-                                if (mCallbackAd != null) {
-                                    mCallbackAd.onNextAction();
-                                }
-                            }
-
-                            @Override
-                            public void onAdImpression() {
-                                if (callback != null) {
-                                    callback.onAdImpression();
-                                }
-                            }
-
-                            @Override
-                            public void onAdShowedFullScreenContent() {
-                                if (callback != null) {
-                                    callback.onAdShowedFullScreenContent();
-                                }
-                                isShowing = true;
-                            }
-
-                            @Override
-                            public void onAdFailedToShowFullScreenContent(@NonNull AdError adError) {
-                                if (callback != null) {
-                                    callback.onAdFailedToShowFullScreenContent(adError);
-                                }
-                            }
-
-                            @Override
-                            public void onAdClicked() {
-                                if (callback != null) {
-                                    callback.onAdClicked();
-                                }
-                            }
-                        });
+                    public void onPaidEvent(@NonNull AdValue adValue) {
                         if (callback != null) {
-                            callback.onAdLoaded();
-                        }
-                    }
-
-                    @Override
-                    public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-                        // Fallback chỉ khi đang load high và có normalId
-                        if (normalId != null) {
-                            Log.i("NativeAll", "High failed → fallback to Normal for " + placementName);
-                            loadAds(activity, normalId, null, placementName, isReload, callback);
-                            return;
-                        }
-
-                        interstitialAds.put(placementName, null);
-                        isLoading.put(placementName, false);
-                        Log.e("TAG", "onAdFailedToLoad: inter all high");
-                        if (callback != null) {
-                            callback.onAdFailedToLoad(loadAdError);
+                            callback.onPaidEvent(adValue);
                         }
                     }
                 });
+                interstitialAd.setFullScreenContentCallback(new FullScreenContentCallback() {
+                    @Override
+                    public void onAdDismissedFullScreenContent() {
+                        if (callback != null) {
+                            callback.onAdDismissedFullScreenContent();
+                        }
+                        isShowing = false;
+                        isLoading.put(placementName, false);
+                        interstitialAds.put(placementName, null);
+                        if (isReload) {
+                            loadAds(activity, highId, normalId, placementName, isReload, callback);
+                        }
+                        timeLoad = System.currentTimeMillis();
+                        DialogUtils.dismissDialogLoading();
+                        if (mCallbackAd != null) {
+                            mCallbackAd.onNextAction();
+                        }
+                    }
+
+                    @Override
+                    public void onAdImpression() {
+                        if (callback != null) {
+                            callback.onAdImpression();
+                        }
+                    }
+
+                    @Override
+                    public void onAdShowedFullScreenContent() {
+                        if (callback != null) {
+                            callback.onAdShowedFullScreenContent();
+                        }
+                        isShowing = true;
+                    }
+
+                    @Override
+                    public void onAdFailedToShowFullScreenContent(@NonNull AdError adError) {
+                        if (callback != null) {
+                            callback.onAdFailedToShowFullScreenContent(adError);
+                        }
+                    }
+
+                    @Override
+                    public void onAdClicked() {
+                        if (callback != null) {
+                            callback.onAdClicked();
+                        }
+                    }
+                });
+                if (callback != null) {
+                    callback.onAdLoaded();
+                }
+            }
+
+            @Override
+            public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+                // Fallback chỉ khi đang load high và có normalId
+                if (normalId != null) {
+                    Log.i("NativeAll", "High failed → fallback to Normal for " + placementName);
+                    loadAds(activity, normalId, null, placementName, isReload, callback);
+                    return;
+                }
+
+                interstitialAds.put(placementName, null);
+                isLoading.put(placementName, false);
+                Log.e("TAG", "onAdFailedToLoad: inter all high");
+                if (callback != null) {
+                    callback.onAdFailedToLoad(loadAdError);
+                }
+            }
+        });
     }
 
     public void showInters(

@@ -238,11 +238,6 @@ public class NativeInApp {
             @Override
             public void onAdImpression() {
                 if (callback != null) callback.onAdImpression();
-                if (normalId != null) {
-                    Log.e("TAGTAM", placementName.toLowerCase() + " loadInternal onAdImpression: High");
-                } else {
-                    Log.e("TAGTAM", placementName.toLowerCase() + " loadInternal onAdImpression: Normal");
-                }
             }
 
             @Override
@@ -406,5 +401,9 @@ public class NativeInApp {
      */
     public void onDestroy() {
         destroyAll();
+    }
+
+    public NativeAd getNativeAd(String namePlace) {
+        return nativeAds.get(namePlace);
     }
 }

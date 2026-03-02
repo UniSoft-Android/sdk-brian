@@ -5,14 +5,6 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 
-import com.google.android.gms.ads.MobileAds;
-import com.google.android.gms.ads.initialization.InitializationStatus;
-import com.google.android.gms.ads.initialization.OnInitializationCompleteListener;
-import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
-import com.google.firebase.remoteconfig.FirebaseRemoteConfigFetchThrottledException;
-import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings;
-import com.google.gson.Gson;
-import com.module.ads.BuildConfig;
 import com.brian.ads.callback.CallbackAd;
 import com.brian.ads.callback.CallbackBanner;
 import com.brian.ads.callback.CallbackTimeout;
@@ -21,6 +13,13 @@ import com.brian.ads.models.config.ConfigAd;
 import com.brian.ads.models.config.ConfigAdPlaceNative;
 import com.brian.ads.utils.PurchaseUtils;
 import com.brian.ads.utils.SharePreferUtils;
+import com.google.android.gms.ads.MobileAds;
+import com.google.android.gms.ads.initialization.InitializationStatus;
+import com.google.android.gms.ads.initialization.OnInitializationCompleteListener;
+import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
+import com.google.firebase.remoteconfig.FirebaseRemoteConfigFetchThrottledException;
+import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings;
+import com.google.gson.Gson;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -142,7 +141,7 @@ public class FirebaseQuery {
         remoteConfig = FirebaseRemoteConfig.getInstance();
         FirebaseRemoteConfigSettings settings = new FirebaseRemoteConfigSettings
                 .Builder()
-                .setMinimumFetchIntervalInSeconds(BuildConfig.DEBUG ? 0 : 3600)
+                .setMinimumFetchIntervalInSeconds(60)
                 .setFetchTimeoutInSeconds(30)
                 .build();
         remoteConfig.setConfigSettingsAsync(settings);
